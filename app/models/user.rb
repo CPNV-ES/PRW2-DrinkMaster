@@ -12,4 +12,8 @@ class User < ApplicationRecord
   def cart
     super || create_cart
   end
+
+  def to_s
+    email_address.split('@').first
+  end
 end
