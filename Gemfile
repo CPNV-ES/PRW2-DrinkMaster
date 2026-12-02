@@ -24,3 +24,5 @@ end
 gem "bcrypt", "~> 3.1"
 
 gem "importmap-rails", "~> 2.2"
+
+gem "turbo-rails", "~> 2.0"
