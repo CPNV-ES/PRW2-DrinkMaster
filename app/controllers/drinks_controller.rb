@@ -54,6 +54,6 @@ class DrinksController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def drink_params
-      params.expect(drink: [ :name, :barcode, :price, :volume ])
+      params.expect(drink: [ :name, :barcode, :price, :volume, :picture ])
     end
 end

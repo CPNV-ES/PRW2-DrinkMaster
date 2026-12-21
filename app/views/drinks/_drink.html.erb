@@ -1,3 +1,4 @@
+<%= image_tag drink.picture, style: 'max-width:16em;max-height:16em' if drink.picture.attached? %>
 <div id="<%= dom_id drink %>" class="w-full sm:w-auto my-5 space-y-5">
   <div>
     <strong class="block font-medium mb-1">Name:</strong>
