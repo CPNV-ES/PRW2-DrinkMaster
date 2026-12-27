@@ -1,19 +1,52 @@
 <% content_for :title, "Showing drink" %>
 
-<div class="md:w-2/3 w-full">
+<div class="lg:w-3/4 w-full">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
 
-  <h1 class="font-bold text-4xl">Showing drink</h1>
+  <h1 class="font-bold text-4xl mb-5"><%= @drink.name %></h1>
 
-  <%= render @drink %>
+  <section class="flex flex-row justify-between overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div class="gap-4 p-5 grow flex flex-col justify-between">
+      <dl class="flex flex-col gap-x-6 gap-y-2 justify-between">
+        <div>
+          <dt class="text-gray-600">Price</dt>
+          <dd class="mt-0.5 font-medium text-gray-900"><%= number_with_precision(@drink.price, precision: 2) || "—" %></dd>
+        </div>
+        <div>
+          <dt class="text-gray-600">Volume</dt>
+          <dd class="mt-0.5 font-medium text-gray-900"><%= @drink.volume || "—" %> cl</dd>
+        </div>
+        <div>
+          <dt class="text-gray-600">Barcode</dt>
+          <dd class="mt-0.5 font-medium text-gray-900"><%= @drink.barcode || "—" %></dd>
+        </div>
+      </dl>
+      <div class="flex flex-row justify-between items-center">
+        <div>
+          <%= button_to "Add to cart", add_cart_path(@drink), method: :patch, class: "cursor-pointer rounded-md bg-blue-600 px-3.5 py-2 font-medium text-white hover:bg-blue-700" %>
+        </div>
+        <div>
+          <%= link_to "Edit", edit_drink_path(@drink), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2 bg-gray-200 hover:bg-gray-300 text-black inline-block font-medium" %>
+          <%= button_to "Destroy", @drink, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2 text-white bg-red-600 hover:bg-red-700 font-medium cursor-pointer" %>
+        </div>
+      </div>
+    </div>
+    <%= image_tag @drink.picture.attached? ? @drink.picture : 'none.png', alt: @drink.name, loading: "lazy", class: "aspect-[4/3] w-1/2 bg-gray-50 p-4 object-contain" %>
+  </section>
 
-  <%= button_to "Add to cart", add_cart_path(@drink), method: :patch, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-green-600 hover:bg-green-500 font-medium cursor-pointer" %>
-  <%= link_to "Edit this drink", edit_drink_path(@drink), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to drinks", drinks_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this drink", @drink, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-
-  <%= link_to "New review", new_drink_review_path(@drink), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
-  <%= render @drink.reviews %>
+  <section class="mt-10" aria-labelledby="reviews-heading">
+    <div class="mb-5 flex flex-wrap items-end justify-between">
+      <h2 id="reviews-title" class="text-2xl font-bold">Reviews</h2>
+      <%= link_to "New review", new_drink_review_path(@drink), class: "rounded-md bg-blue-600 px-3.5 py-2.5 font-medium text-white hover:bg-blue-700" %>
+    </div>
+    <div id="reviews">
+      <% if @drink.reviews.present? %>
+        <%= render @drink.reviews %>
+      <% else %>
+        <p class="my-5 text-gray-500">No reviews for this drink yet.</p>
+      <% end %>
+    </div>
+  </section>
 </div>
