@@ -29,8 +29,9 @@
         <%= link_to "Drink Master", root_path, class: "shrink-0 rounded-md text-lg font-bold text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600" %>
 
         <div class="order-last flex w-full flex-wrap items-center gap-1 sm:order-none sm:mr-auto sm:w-auto">
-          <%= link_to "Drinks", drinks_path, class: class_names(link_style, controller_name =~ /drinks|reviews/ ? "bg-blue-50 text-blue-700" : "text-gray-700 hover:bg-gray-100") %>
+          <%= link_to "Drinks", drinks_path, class: class_names(link_style, controller_name =~ /^(drinks|reviews)$/ ? "bg-blue-50 text-blue-700" : "text-gray-700 hover:bg-gray-100") %>
           <%= link_to "Cart", cart_path, class: class_names(link_style, controller_name =~ /carts/ ? "bg-blue-50 text-blue-700" : "text-gray-700 hover:bg-gray-100") %>
+          <%= link_to "Favorites", user_favorite_drinks_path(Current.user), class: class_names(link_style, controller_name =~ /favorite_drinks/ ? "bg-blue-50 text-blue-700" : "text-gray-700 hover:bg-gray-100") if authenticated? %>
         </div>
 
         <% if authenticated? %>

@@ -6,7 +6,7 @@ Rails.application.routes.draw do
     delete ':drink_id', action: :remove, as: :remove
   end
   resources :users, only: [:new, :create], shallow: true do
-    resources :favorite_drinks, only: [:update, :destroy]
+    resources :favorite_drinks, only: [:index, :update, :destroy]
   end
   resource :session
   resources :passwords, param: :token

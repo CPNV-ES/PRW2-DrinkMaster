@@ -1,5 +1,10 @@
 class FavoriteDrinksController < ApplicationController
-  before_action :set_drink
+  before_action :set_drink, except: :index
+
+  def index
+    @user = User.find(params.expect(:user_id))
+    @favorite_drinks = @user.favorite_drinks
+  end
 
   def update
     @drink.favoriters.push(Current.user)

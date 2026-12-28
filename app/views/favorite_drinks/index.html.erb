@@ -1,0 +1,24 @@
+<% content_for :title, "Favorite Drinks" %>
+
+<div class="w-full">
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-5">
+    <div>
+      <h1 id="drinks-title" class="text-4xl font-bold text-gray-900">
+        <%= @user == Current.user ? 'My Favorite Drinks' : "Favorite drinks for #{@user}" %>
+      </h1>
+      <% if @favorite_drinks.any? %>
+        <p class="mt-2 text-sm text-gray-600"><%= pluralize(@favorite_drinks.size, "drink") %></p>
+      <% end %>
+    </div>
+  </div>
+
+  <section id="drinks" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    <% if @favorite_drinks.any? %>
+      <%= render @favorite_drinks %>
+    <% else %>
+      <div class="col-span-full rounded-xl border border border-gray-300 bg-gray-50 px-6 py-12 text-center">
+        <p class="text-xl font-semibold text-gray-900">No favorite drinks yet</p>
+      </div>
+    <% end %>
+  </section>
+</div>
