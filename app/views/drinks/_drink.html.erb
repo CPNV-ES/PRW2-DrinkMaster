@@ -18,6 +18,11 @@
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <%= button_to "Add to cart", add_cart_path(drink), method: :patch, class: "cursor-pointer rounded-md bg-blue-600 px-3.5 py-2 font-medium text-white hover:bg-blue-700" %>
+      <% if authenticated? && drink.favoriters.exists?(Current.user.id) %>
+        <%= button_to "Remove from favorites", favorite_drink_path(drink), method: :delete, class: "cursor-pointer rounded-md bg-yellow-600 px-3.5 py-2 font-medium text-white hover:bg-yellow-700" %>
+      <% else %>
+        <%= button_to "Add to favorites", favorite_drink_path(drink), method: :put, class: "cursor-pointer rounded-md bg-yellow-600 px-3.5 py-2 font-medium text-white hover:bg-yellow-700" %>
+      <% end %>
     </div>
   </div>
 </article>

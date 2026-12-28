@@ -23,14 +23,17 @@
           <dd class="mt-0.5 font-medium text-gray-900"><%= @drink.barcode || "—" %></dd>
         </div>
       </dl>
-      <div class="flex flex-row justify-between items-center">
-        <div>
-          <%= button_to "Add to cart", add_cart_path(@drink), method: :patch, class: "cursor-pointer rounded-md bg-blue-600 px-3.5 py-2 font-medium text-white hover:bg-blue-700" %>
-        </div>
-        <div>
-          <%= link_to "Edit", edit_drink_path(@drink), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2 bg-gray-200 hover:bg-gray-300 text-black inline-block font-medium" %>
-          <%= button_to "Destroy", @drink, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2 text-white bg-red-600 hover:bg-red-700 font-medium cursor-pointer" %>
-        </div>
+      <div>
+        <%= link_to "Edit", edit_drink_path(@drink), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2 bg-gray-200 hover:bg-gray-300 text-black inline-block font-medium" %>
+        <%= button_to "Destroy", @drink, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2 text-white bg-red-600 hover:bg-red-700 font-medium cursor-pointer" %>
+      </div>
+      <div>
+        <%= button_to "Add to cart", add_cart_path(@drink), method: :patch, form_class: "sm:inline-block mt-2 sm:mt-0", class: "w-full cursor-pointer rounded-md bg-blue-600 px-3.5 py-2 font-medium text-white hover:bg-blue-700" %>
+        <% if authenticated? && @drink.favoriters.exists?(Current.user.id) %>
+          <%= button_to "Remove from favorites", favorite_drink_path(@drink), method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md bg-yellow-600 px-3.5 py-2 font-medium text-white hover:bg-yellow-700 cursor-pointer" %>
+        <% else %>
+          <%= button_to "Add to favorites", favorite_drink_path(@drink), method: :put, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md bg-yellow-600 px-3.5 py-2 font-medium text-white hover:bg-yellow-700 cursor-pointer" %>
+        <% end %>
       </div>
     </div>
     <%= image_tag @drink.picture.attached? ? @drink.picture : 'none.png', alt: @drink.name, loading: "lazy", class: "aspect-[4/3] w-1/2 bg-gray-50 p-4 object-contain" %>
