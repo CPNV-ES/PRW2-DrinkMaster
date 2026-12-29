@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root 'drinks#index'
   resource :cart, only: [:show, :destroy] do
+    post :merge
     put :toggle
     put ':drink_id', action: :update, as: :update
     patch ':drink_id', action: :add, as: :add
