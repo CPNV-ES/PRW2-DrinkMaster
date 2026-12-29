@@ -3,7 +3,10 @@
 <div class="w-full">
   <div class="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-5">
     <div>
-      <h1 class="text-4xl font-bold text-gray-900">Cart</h1>
+      <h1 class="text-4xl font-bold text-gray-900 inline-block align-sub">Cart <%= @show_guest_cart ? '(guest)' : '(yours)' if @has_two_carts %></h1>
+      <% if @has_two_carts %>
+        <%= button_to "Toggle cart", toggle_cart_path, method: :put, form_class: 'inline-block', class: "rounded-md px-3 py-2 bg-gray-200 hover:bg-gray-300 text-black block font-medium" %>
+      <% end %>
     </div>
     <% if @cart.cart_items.any? %>
       <%= button_to "Empty cart", cart_path, method: :delete, class: "rounded-md px-3.5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white block font-medium" %>

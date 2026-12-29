@@ -1,8 +1,15 @@
 class CartsController < ApplicationController
   before_action :set_cart
-  allow_unauthenticated_access
+  allow_unauthenticated_access except: [:toggle]
 
   def show
+    @has_two_carts = authenticated? && cookies.signed[:guest_cart_id]
+    @show_guest_cart = session[:show_guest_cart]
+  end
+
+  def toggle
+    session[:show_guest_cart] = !session[:show_guest_cart]
+    redirect_to action: :show
   end
 
   def add
@@ -27,6 +34,8 @@ class CartsController < ApplicationController
   private
     def set_cart
       @cart = case
+      when authenticated? && cookies.signed[:guest_cart_id]
+        session[:show_guest_cart] ? Cart.find_by(id: cookies.signed[:guest_cart_id], user_id: nil) : Current.user.cart
       when authenticated?
         Current.user.cart
       when cookies.signed[:guest_cart_id]
