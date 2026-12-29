@@ -1,5 +1,6 @@
 class CartsController < ApplicationController
   before_action :set_cart
+  allow_unauthenticated_access
 
   def show
   end
@@ -25,6 +26,15 @@ class CartsController < ApplicationController
 
   private
     def set_cart
-      @cart = Current.session.user.cart
+      @cart = case
+      when authenticated?
+        Current.user.cart
+      when cookies.signed[:guest_cart_id]
+        Cart.find_by(id: cookies.signed[:guest_cart_id], user_id: nil)
+      else
+        Cart.create!(user_id: nil).tap do |cart|
+          cookies.signed[:guest_cart_id] = { value: cart.id, expires: 30.days.from_now, httponly: true, secure: request.ssl? }
+        end
+      end
     end
 end
